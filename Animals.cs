@@ -1,21 +1,19 @@
-﻿namespace knightmoves;
+namespace knightmoves;
 
 public class Trainer{
     public string Listen(Animal[] animals) {
         string sounds = "";
 
-        foreach(Animal animal in animals)
-        {
-                sounds += animal.Say() + ", ";    
+        foreach(Animal animal in animals){
+            sounds += animal.Say() + ", ";
         }
-          
 
         return sounds;
     }
 }
 
 public abstract class Animal {
-        public abstract Say();
+    public abstract string Say();
 }
 
 public class Cat : Animal{
@@ -35,4 +33,3 @@ public class Bird  : Animal{
         return "chirp";
     }
 }
-
