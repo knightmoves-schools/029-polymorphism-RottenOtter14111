@@ -4,43 +4,34 @@ public class Trainer{
     public string Listen(Animal[] animals) {
         string sounds = "";
 
-        foreach(Animal animal in animals){
-            if(typeof(Cat).IsInstanceOfType(animal))
-            {
-                sounds += ((Cat) animal).Say() + ", ";
-            } 
-            else if (typeof(Dog).IsInstanceOfType(animal))
-            {   
-                sounds += ((Dog) animal).Talk() + ", ";
-            } 
-            else if (typeof(Bird).IsInstanceOfType(animal))
-            {
-                sounds += ((Bird) animal).Sing() + ", ";
-            }
+        foreach(Animal animal in animals)
+        {
+                sounds += animal.Say() + ", ";    
         }
+          
 
         return sounds;
     }
 }
 
 public abstract class Animal {
-    
+        public abstract Say();
 }
 
 public class Cat : Animal{
-    public string Say() {
+    public override string Say() {
         return "meow";
     }
 }
 
 public class Dog : Animal{
-    public string Talk() {
+    public override string Say() {
         return "woof";
     }
 }
 
 public class Bird  : Animal{
-    public string Sing() {
+    public override string Say() {
         return "chirp";
     }
 }
